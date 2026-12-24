@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #eef1ee;
+  color: #18211c;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  align-content: center;
+}
+
+h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
+
+/* Drawing side */
+.pad {
+  display: block;
+  width: 320px;
+  height: 320px;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none; /* stops the page scrolling while you draw on a phone */
+}
+
+button {
+  width: 320px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d6b45;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #17573a; }
+button:focus-visible { outline: 3px solid #18211c; outline-offset: 2px; }
+
+/* Results side */
+.results { width: 320px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; height: 112px; margin-bottom: 16px; }
+.guess { font-size: 96px; font-weight: 700; line-height: 1; }
+
+figure { margin: 0; text-align: right; font-size: 14px; color: #4a564f; }
+.seen { width: 84px; height: 84px; border-radius: 4px; image-rendering: pixelated; }
+
+.row { display: grid; grid-template-columns: 16px 1fr 60px; gap: 12px; align-items: center; height: 29px; }
+.track { height: 14px; border-radius: 3px; background: #d6ddd8; overflow: hidden; }
+.bar { height: 100%; background: #8ba596; transform-origin: left; transition: transform 0.15s; }
+.percent { text-align: right; font-variant-numeric: tabular-nums; }
+.best { font-weight: 700; }
+.best .bar { background: #1d6b45; }
+.error { min-height: 24px; margin: 8px 0 0; color: #a02c1c; }
+
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
